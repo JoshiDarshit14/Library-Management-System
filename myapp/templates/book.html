@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Library Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5">
+
+    <h1 class="text-center mb-4">📚 Library Management System</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Select</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Action</th>
+            <th>Edit</th>
+            
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for book in books %}
+        <tr>
+            <td>
+                <input type="checkbox" name="book_ids" value="{{ book.id }}">
+            </td>
+            <td>{{ book.title }}</td>
+                <td>{{ book.author }}</td>
+                <td>₹{{ book.price }}</td>
+
+                <td>
+                    {% if book.available %}
+                        Available
+                    {% else %}
+                        Not Available
+                    {% endif %}
+                </td>
+
+                <td>
+                    {% if book.available %}
+                        <a href="/backend/issue/{{ book.id }}/"
+                           class="btn btn-success btn-sm">
+                            Issue Book
+                        </a>
+                    {% else %}
+                        <a href="/backend/return/{{ book.id }}/"
+                           class="btn btn-warning btn-sm">
+                            Return Book
+                        </a>
+                    {% endif %}
+                </td>
+            <td>
+                <a href="/backend/edit-book/{{ book.id }}/"
+                   class="btn btn-warning btn-sm">
+                   Edit
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+        <a href="/backend/add-book/" class="btn btn-success">
+            Add Book
+        </a>
+
+        <button type="submit" class="btn btn-danger">
+            Delete Selected
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
